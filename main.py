@@ -20,11 +20,29 @@ def analyze_numbers(numbers):
 
 
 def main():
-    # ask the user how many numbers they would like to enter
-    # loop to get that many numbers from the user
-    # validate that each input is a number
-    # strore numbers in a list
-    # print the list of numbers
+    #show menu options
+    #1 enter numbers and analyze
+    #2 exit
+
+    while True:
+        print("Menu:")
+        print("1. Enter numbers and analyze")
+        print("2. Exit")
+        choice = input("Please select an option (1 or 2): ")
+
+        if choice == '1':
+            collect_and_analyze()
+        elif choice == '2':
+            print("Exiting the program. Goodbye!")
+            break
+        else:
+            print("Invalid choice. Please try again.")
+    
+
+
+
+def collect_and_analyze():
+    numbers = []
     count = input("Enter how many numbers would you like to enter?: ")
     while True:
         try:
@@ -38,7 +56,7 @@ def main():
             print("Invalid input. Please enter a valid number.")
             count = input("Enter how many numbers would you like to enter?: ")
     print(count)
-    numbers = []
+
 
     for i in range(int(count)):
         while True:
@@ -68,7 +86,6 @@ def main():
         print(f"Maximum: {results['max']}")
     else:
         print("No numbers to analyze.")
-
 
 # print(__name__)
 
