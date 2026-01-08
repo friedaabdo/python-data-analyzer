@@ -1,3 +1,24 @@
+
+def analyze_numbers(numbers):
+    if not numbers:
+        return {total: 0, count: 0, average: 0, min: "None", max: "None"}
+
+    total = sum(numbers)
+    count = len(numbers)
+    average = total / count
+    minimum = min(numbers)
+    maximum = max(numbers)
+
+    return {
+        "total": total,
+        "count": count,
+        "average": average,
+        "min": minimum,
+        "max": maximum
+    }
+
+
+
 def main():
     # ask the user how many numbers they would like to enter
     # loop to get that many numbers from the user
@@ -36,6 +57,17 @@ def main():
         else:
             print(number)
             #change for a commit comment
+
+    results = analyze_numbers(numbers)
+    if results:
+        print("\nAnalysis Results:")
+        print(f"Total: {results['total']}")
+        print(f"Count: {results['count']}")
+        print(f"Average: {results['average']}")
+        print(f"Minimum: {results['min']}")
+        print(f"Maximum: {results['max']}")
+    else:
+        print("No numbers to analyze.")
 
 
 # print(__name__)
