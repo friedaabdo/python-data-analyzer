@@ -1,6 +1,0 @@
-Analysis Report - 2026-01-08 11:24:11
-Total: 15.0
-Count: 3
-Average: 5.0
-Minimum: 4.0
-Maximum: 6.0
