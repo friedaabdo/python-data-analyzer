@@ -30,7 +30,11 @@ def main():
                 print("Invalid input. Please enter a valid number.")
     
     print("You entered the following numbers:")
-    print(numbers)
+    for number in numbers:
+        if number.is_integer():
+            print(int(number))
+        else:
+            print(number)
 
 
 # print(__name__)
