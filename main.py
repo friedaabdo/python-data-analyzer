@@ -1,4 +1,6 @@
 from datetime import datetime
+import json
+from storage import save_numbers
 
 
 def analyze_numbers(numbers):
@@ -29,11 +31,12 @@ def main():
     while True:
         print("Menu:")
         print("1. Enter numbers and analyze")
-        print("2. Exit")
-        choice = input("Please select an option (1 or 2): ")
+        print("2. Save numbers to JSON file")
+        print("3. Exit")
+        choice = input("Please select an option (1, 2, or 3): ")
 
         if choice == '1':
-            results = collect_and_analyze()
+            results, numbers = collect_and_analyze()
             if results:
                 print("\nAnalysis Results:")
                 print(f"Total: {results['total']}")
@@ -55,7 +58,10 @@ def main():
             else:
                 print("No numbers to analyze.")
         elif choice == '2':
-            print("Exiting the program. Goodbye!")
+            save_numbers(numbers)
+            print("Numbers saved to data.json")
+        elif choice == '3':
+            print("Exiting the program.")
             break
         else:
             print("Invalid choice. Please try again.")
@@ -114,7 +120,7 @@ def collect_and_analyze():
     else:
         print("No numbers to analyze.")
 
-    return results
+    return results, numbers
 
 # print(__name__)
 
