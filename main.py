@@ -3,6 +3,41 @@ import json
 from storage import save_numbers, load_numbers
 from analyzer import analyze_numbers, print_analysis, save_report       
 
+def collect_numbers():
+    numbers = []
+    count = input("Enter how many numbers would you like to enter?: ")
+    while True:
+        try:
+            count = int(count)
+            if count <= 0:
+                print("Please enter a positive number.")
+                count = input("Enter how many numbers would you like to enter?: ")
+            else:
+                break
+        except ValueError:
+            print("Invalid input. Please enter a valid number.")
+            count = input("Enter how many numbers would you like to enter?: ")
+
+    for i in range(int(count)):
+        while True:
+            num = input(f"Enter number {i + 1}: ")
+            try:
+                number = float(num)
+                numbers.append(number)
+                break
+            except ValueError:
+                print("Invalid input. Please enter a valid number.")
+
+    print("You entered the following numbers:")
+    for number in numbers:
+        if number.is_integer():
+            print(int(number))
+        else:
+            print(number)
+
+    results = analyze_numbers(numbers)
+
+    return results, numbers
 
 def main():
     # initialize state
@@ -58,41 +93,7 @@ def main():
             print("Invalid choice. Please try again.")
 
 
-def collect_numbers():
-    numbers = []
-    count = input("Enter how many numbers would you like to enter?: ")
-    while True:
-        try:
-            count = int(count)
-            if count <= 0:
-                print("Please enter a positive number.")
-                count = input("Enter how many numbers would you like to enter?: ")
-            else:
-                break
-        except ValueError:
-            print("Invalid input. Please enter a valid number.")
-            count = input("Enter how many numbers would you like to enter?: ")
 
-    for i in range(int(count)):
-        while True:
-            num = input(f"Enter number {i + 1}: ")
-            try:
-                number = float(num)
-                numbers.append(number)
-                break
-            except ValueError:
-                print("Invalid input. Please enter a valid number.")
-
-    print("You entered the following numbers:")
-    for number in numbers:
-        if number.is_integer():
-            print(int(number))
-        else:
-            print(number)
-
-    results = analyze_numbers(numbers)
-
-    return results, numbers
 
 
 if __name__ == "__main__":
