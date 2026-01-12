@@ -28,7 +28,9 @@
     </div>
 
     <!-- Placeholder elements for server-side rendering (static HTML contains them but no JS) -->
-    <div id="error" class="error" role="alert" aria-live="assertive"></div>
+    <div id="error" class="error" role="alert" aria-live="assertive">
+        {{ error }}
+    </div>
     <div id="results" class="results" aria-live="polite"></div>
   </form>
 
