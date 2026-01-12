@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Analysis Results - Number Analyzer</title>
+  <link rel="stylesheet" href=" ../static/style.css">
+</head>
+<body>
+  <h1>Analysis Results</h1>
+
+  {% if error %}
+    <div class="error" role="alert">{{ error }}</div>
+  {% endif %}
+
+  <div class="panel">
+    {% if numbers %}
+      <h2>Input Numbers</h2>
+      <pre>{{ numbers | join(', ') }}</pre>
+    {% endif %}
+
+    <h2>Summary</h2>
+    <dl>
+      <dt>Count</dt><dd>{{ results.count }}</dd>
+      <dt>Total</dt><dd>{{ results.total }}</dd>
+      <dt>Average</dt><dd>{{ results.average }}</dd>
+      <dt>Minimum</dt><dd>{{ results.min }}</dd>
+      <dt>Maximum</dt><dd>{{ results.max }}</dd>
+      {% if timestamp %}
+      <dt>Analyzed</dt><dd>{{ timestamp }}</dd>
+      {% endif %}
+    </dl>
+
+    <div class="controls">
+      <form method="post" action="/save_report" style="display:inline;">
+        <input type="hidden" name="numbers" value="{{ numbers | join(', ') }}">
+        <input type="hidden" name="total" value="{{ results.total }}">
+        <input type="hidden" name="count" value="{{ results.count }}">
+        <input type="hidden" name="average" value="{{ results.average }}">
+        <input type="hidden" name="min" value="{{ results.min }}">
+        <input type="hidden" name="max" value="{{ results.max }}">
+        <button type="submit">Save Report</button>
+      </form>
+
+      <a class="button" href="/">Back</a>
+
+      {% if report_url %}
+        <a class="button" href="{{ report_url }}">Download Report</a>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>

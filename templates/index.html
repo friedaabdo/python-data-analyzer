@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Number Analyzer</title>
+  <link rel="stylesheet" href=" ../static/style.css">
+</head>
+<body>
+  <h1>Number Analyzer</h1>
+
+  <p class="hint">
+    Enter numbers separated by commas, spaces, or newlines. Decimals and negatives allowed.
+    Examples: "1, 2, 3", "1 2 3", or:
+    <code>1
+2
+3.14</code>
+  </p>
+
+  <!-- Static form (no client-side JS). Use server-side handling if desired. -->
+  <form action="/analyze" id="numbersForm" method="get" novalidate>
+    <label for="numbers">Numbers</label>
+    <textarea id="numbers" name="numbers" placeholder="e.g. 1, 2, 3 or 1 2 3 or one per line"></textarea>
+
+    <div class="controls">
+      <button type="submit">Submit</button>
+      <button type="reset">Clear</button>
+    </div>
+
+    <!-- Placeholder elements for server-side rendering (static HTML contains them but no JS) -->
+    <div id="error" class="error" role="alert" aria-live="assertive"></div>
+    <div id="results" class="results" aria-live="polite"></div>
+  </form>
+
+  <!-- JavaScript removed to keep this file purely static -->
+</body>
+</html>
