@@ -10,7 +10,7 @@
   <h1>Number Analyzer</h1>
 
   <p class="hint">
-    Enter numbers separated by commas, spaces, or newlines. Decimals and negatives allowed.
+    Hi {{ name }}! Enter numbers separated by commas, spaces, or newlines. Decimals and negatives allowed.
     Examples: "1, 2, 3", "1 2 3", or:
     <code>1
 2
@@ -18,7 +18,7 @@
   </p>
 
   <!-- Static form (no client-side JS). Use server-side handling if desired. -->
-  <form action="/analyze" id="numbersForm" method="get" novalidate>
+  <form action="/analyze" id="numbersForm" method="post" novalidate>
     <label for="numbers">Numbers</label>
     <textarea id="numbers" name="numbers" placeholder="e.g. 1, 2, 3 or 1 2 3 or one per line"></textarea>
 
