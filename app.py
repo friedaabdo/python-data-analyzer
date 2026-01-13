@@ -1,5 +1,7 @@
-from flask import Flask,render_template,request
+from flask import Flask, jsonify,render_template,request
 from analyzer import analyze_numbers
+from external_api import fetch_hourly_temperature
+
 
 app = Flask(__name__)
 
@@ -22,6 +24,15 @@ def analyze():
             error_message = "Error: Please enter valid numbers."
             return render_template("index.html", error=error_message)
     return render_template("index.html",error="No input yet")
+
+@app.route('/test-weather')
+def test_weather():
+    lat = 40.7128
+    lon = -74.0060
+    times, temperatures = fetch_hourly_temperature(lat, lon)
+
+    # return "Weather data fetched. Check console for output."
+    return jsonify({"times": times, "temperatures": temperatures})
 
 if __name__ == "__main__":
     app.run(debug=True)
