@@ -127,11 +127,20 @@ button:active, .button:active{
   display:flex;
   flex-direction:column;
   gap:.75rem;
+  overflow-y: auto;
 }
 
 .panel h2 { margin:.25rem 0; color:var(--accent); }
 
 pre { background:transparent; margin:0; font-family:inherit; font-weight:700; }
+
+#weather-cards{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:1rem;
+}
+
+
 
 /* Error styles */
 .error{

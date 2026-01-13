@@ -27,12 +27,12 @@ def analyze():
 
 @app.route('/test-weather')
 def test_weather():
+    name = "Frieda"
     lat = 40.7128
     lon = -74.0060
     times, temperatures = fetch_hourly_temperature(lat, lon)
 
     # return "Weather data fetched. Check console for output."
-    return jsonify({"times": times, "temperatures": temperatures})
-
+    return render_template("weather_analysis_results.html", lat=lat, lon=lon, times=times, temperatures=temperatures, name=name)
 if __name__ == "__main__":
     app.run(debug=True)

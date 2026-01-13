@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Today's Weather</title>
+  <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>Today's Weather</h1>
+    <p class="hint">{{ location if location else "" }}</p>
+  </header>
+
+  {% if not times or not temperatures %}
+    <div class="error" role="alert">No hourly data available.</div>
+  {% else %}
+    <section class="panel" aria-labelledby="hourly-heading">
+      <h2 id="hourly-heading">Hourly Temperatures</h2>
+      <div id="weather-cards" role="list">
+        {% for t in times %}
+          <article class="card"  aria-label="Hour {{ t }}">
+            <div class="time">{{ t }}</div>
+            <div class="temp">{{ temperatures[loop.index0] }}{{ unit if unit is defined else '°C' }}</div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  <footer class="site-footer">
+    <p>Made by {{ name }}</p>
+  </footer>
+</body>
+</html>
