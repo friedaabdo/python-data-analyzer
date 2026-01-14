@@ -41,14 +41,18 @@ def analyze_weather():
   #latitude = request.args.get('lat', type=float)
   #longitude = request.args.get('lon', type=float) 
     name = "Frieda"
-    lat = 40.7128
-    lon = -74.0060
+    lat = request.form.get('latitude', type=float)
+    lon = request.form.get('longitude', type=float)
 
     times, temperatures = fetch_hourly_temperature(lat, lon)
     results = analyze_time_series(times, temperatures)
     print(results)
     return render_template("weather_analysis_results.html", lat=lat, lon=lon, times=times, temperatures=temperatures, name=name, results=results)
 
+@app.route('/location_input')
+def location_input():
+    name = "Frieda"
+    return render_template("weather_input.html", name=name) 
 
 if __name__ == "__main__":
     app.run(debug=True)

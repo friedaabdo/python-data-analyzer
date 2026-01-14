@@ -1,0 +1,33 @@
+
+<!doctype html>
+<html lang="en">   
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weather Input</title>
+  <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>Enter Weather Location</h1>
+    <p class="hint">Please enter a city name or coordinates (latitude,longitude).</p>
+  </header>
+
+  <form action="/analyze-weather" method="post" novalidate>
+        <label for="latitude">Latitude</label>
+        <input type="text" id="latitude" name="latitude" placeholder="e.g. 51.5074" required>
+        <label for="longitude">Longitude</label>
+        <input type="text" id="longitude" name="longitude" placeholder="e.g. -0.1278" required>
+    <div class="controls">
+      <button type="submit">Get Weather</button>
+      <button type="reset">Clear</button>
+    </div>
+  </form>
+
+  <div id="error" class="error" role="alert" aria-live="assertive">
+      {{ error }}
+    </div>
+
+  <footer class="site-footer">
+    <p>Made by {{ name }}</p>
+  </footer>
