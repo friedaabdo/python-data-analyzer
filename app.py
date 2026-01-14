@@ -40,11 +40,15 @@ def test_weather():
 def analyze_weather():
   #latitude = request.args.get('lat', type=float)
   #longitude = request.args.get('lon', type=float) 
-    latitude = 40.7128
-    longitude = -74.0060
+    name = "Frieda"
+    lat = 40.7128
+    lon = -74.0060
 
-    times, temperatures = fetch_hourly_temperature(latitude, longitude)
+    times, temperatures = fetch_hourly_temperature(lat, lon)
     results = analyze_time_series(times, temperatures)
-    return results
+    print(results)
+    return render_template("weather_analysis_results.html", lat=lat, lon=lon, times=times, temperatures=temperatures, name=name, results=results)
+
+
 if __name__ == "__main__":
     app.run(debug=True)

@@ -118,40 +118,57 @@ button:active, .button:active{
   color:var(--accent);
 }
 
-.panel{
-  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
-  border-radius:12px;
-  padding:1rem;
-  border:1px solid rgba(0,0,0,0.05);
-  min-height:160px;
-  display:flex;
-  flex-direction:column;
-  gap:.75rem;
-  overflow-y: auto;
+.results-grid {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
 }
 
-.panel h2 { margin:.25rem 0; color:var(--accent); }
-
-pre { background:transparent; margin:0; font-family:inherit; font-weight:700; }
-
-#weather-cards{
-  display:grid;
-  grid-template-columns: 1fr 1fr;
-  gap:1rem;
+/* Left column grows, right column is fixed width */
+.panel {
+  background: var(--panel-bg, #fff);
+  padding: 1rem;
+  border-radius: 6px;
+  box-shadow: var(--panel-shadow, 0 1px 3px rgba(0,0,0,0.06));
 }
 
-
-
-/* Error styles */
-.error{
-  color:#7a1f1f;
-  background: #fdecea;
-  padding:.5rem;
-  border-radius:6px;
-  margin-top:.5rem;
+.panel.stats {
+  width: 320px;
+  flex: 0 0 320px;
 }
 
-/* Responsive adjustments */
+/* Make the weather cards scrollable */
+#weather-cards {
+  max-height: 60vh; /* adjust as desired */
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Optional: transparent scrollbar styling (WebKit + Firefox) */
+#weather-cards::-webkit-scrollbar {
+  width: 10px;
+  background: transparent;
+}
+#weather-cards::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.10);
+  border-radius: 6px;
+}
+#weather-cards {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0,0,0,0.10) transparent;
+}
+
+/* responsive: stack on small screens */
+@media (max-width: 700px) {
+  .results-grid {
+    flex-direction: column;
+  }
+  .panel.stats {
+    width: auto;
+    flex: 1 1 auto;
+  }
+}
+
 @media (max-width:880px){
   form#numbersForm{
     grid-template-columns: 1fr;

@@ -20,6 +20,11 @@
   <!-- Static form (no client-side JS). Use server-side handling if desired. -->
   <form action="/analyze" id="numbersForm" method="post" novalidate>
     <label for="numbers">Numbers</label>
+    <!-- Placeholder elements for server-side rendering (static HTML contains them but no JS) -->
+    <div id="error" class="error" role="alert" aria-live="assertive">
+        {{ error }}
+    </div>
+    <div id="results" class="results" aria-live="polite"></div>
     <textarea id="numbers" name="numbers" placeholder="e.g. 1, 2, 3 or 1 2 3 or one per line"></textarea>
 
     <div class="controls">
@@ -27,11 +32,7 @@
       <button type="reset">Clear</button>
     </div>
 
-    <!-- Placeholder elements for server-side rendering (static HTML contains them but no JS) -->
-    <div id="error" class="error" role="alert" aria-live="assertive">
-        {{ error }}
-    </div>
-    <div id="results" class="results" aria-live="polite"></div>
+    
   </form>
 
   <!-- JavaScript removed to keep this file purely static -->

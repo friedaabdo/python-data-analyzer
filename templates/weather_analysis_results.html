@@ -9,23 +9,41 @@
 <body>
   <header class="hero">
     <h1>Today's Weather</h1>
+    <h2>{{ current_date.strftime('%d/%m/%Y') if current_date else 'Date not available' }}</h2>
     <p class="hint">{{ location if location else "" }}</p>
   </header>
 
   {% if not times or not temperatures %}
     <div class="error" role="alert">No hourly data available.</div>
   {% else %}
-    <section class="panel" aria-labelledby="hourly-heading">
-      <h2 id="hourly-heading">Hourly Temperatures</h2>
-      <div id="weather-cards" role="list">
-        {% for t in times %}
-          <article class="card"  aria-label="Hour {{ t }}">
-            <div class="time">{{ t }}</div>
-            <div class="temp">{{ temperatures[loop.index0] }}{{ unit if unit is defined else '°C' }}</div>
-          </article>
-        {% endfor %}
-      </div>
-    </section>
+    <div class="results-grid">
+      <section class="panel" aria-labelledby="hourly-heading">
+        <h2 id="hourly-heading">Hourly Temperatures</h2>
+        <div id="weather-cards" role="list">
+          {% for t in times %}
+            <article class="card"  aria-label="Hour {{ t }}">
+              <div class="time">{{ t }}</div>
+              <div class="temp">{{ temperatures[loop.index0] }}{{ unit if unit is defined else '°C' }}</div>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <aside class="panel stats" role="complementary" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Weather Summary</h2>
+        {% if results %}
+          <dl class="stats-list">
+            <dt>Median</dt><dd>{{ "%.2f"|format(results.median) }}</dd>
+            <dt>Standard Deviation</dt><dd>{{ "%.2f"|format(results.standard_deviation) }}</dd>
+            <dt>Min Day Temp</dt><dd>{{ "%.2f"|format(results.min) }} <small>at {{ results.min_time }}</small></dd>
+            <dt>Max Day Temp</dt><dd>{{ "%.2f"|format(results.max) }} <small>at {{ results.max_time }}</small></dd>
+            <dt>Average Day Temp</dt><dd>{{ "%.2f"|format(results.average) }}</dd>
+          </dl>
+        {% else %}
+          <div class="hint">No summary available.</div>
+        {% endif %}
+      </aside>
+    </div>
   {% endif %}
 
   <footer class="site-footer">
