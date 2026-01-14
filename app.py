@@ -1,6 +1,7 @@
 from flask import Flask, jsonify,render_template,request
 from analyzer import analyze_numbers
 from external_api import fetch_hourly_temperature
+from weather_analysis import analyze_time_series
 
 
 app = Flask(__name__)
@@ -34,5 +35,16 @@ def test_weather():
 
     # return "Weather data fetched. Check console for output."
     return render_template("weather_analysis_results.html", lat=lat, lon=lon, times=times, temperatures=temperatures, name=name)
+
+@app.route('/analyze-weather', methods=['GET', 'POST'])
+def analyze_weather():
+  #latitude = request.args.get('lat', type=float)
+  #longitude = request.args.get('lon', type=float) 
+    latitude = 40.7128
+    longitude = -74.0060
+
+    times, temperatures = fetch_hourly_temperature(latitude, longitude)
+    results = analyze_time_series(times, temperatures)
+    return results
 if __name__ == "__main__":
     app.run(debug=True)
